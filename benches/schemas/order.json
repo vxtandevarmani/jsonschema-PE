@@ -1,0 +1,113 @@
+{
+  "$defs": {
+    "money": { "type": "number", "minimum": 0, "multipleOf": 0.01 },
+    "sku": { "type": "string", "pattern": "^[A-Z]{3}-[0-9]{4}$" },
+    "address": {
+      "type": "object",
+      "required": ["line1", "city", "postalCode", "country"],
+      "properties": {
+        "line1": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "line2": { "type": "string", "maxLength": 100 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "region": { "type": "string", "maxLength": 60 },
+        "postalCode": { "type": "string", "minLength": 3, "maxLength": 12 },
+        "country": { "enum": ["US", "CA", "GB", "DE", "FR", "IN", "JP"] }
+      },
+      "additionalProperties": false
+    },
+    "lineItem": {
+      "type": "object",
+      "required": ["sku", "name", "quantity", "unitPrice"],
+      "properties": {
+        "sku": { "$ref": "#/$defs/sku" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "quantity": { "type": "integer", "minimum": 1, "maximum": 999 },
+        "unitPrice": { "$ref": "#/$defs/money" },
+        "discount": { "$ref": "#/$defs/money" },
+        "attributes": {
+          "type": "object",
+          "properties": {
+            "color": { "type": "string" },
+            "size": { "enum": ["XS", "S", "M", "L", "XL"] },
+            "giftWrap": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "card": {
+      "type": "object",
+      "required": ["method", "last4", "expMonth", "expYear"],
+      "properties": {
+        "method": { "const": "card" },
+        "last4": { "type": "string", "pattern": "^[0-9]{4}$" },
+        "expMonth": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "expYear": { "type": "integer", "minimum": 2024, "maximum": 2100 }
+      },
+      "additionalProperties": false
+    },
+    "wallet": {
+      "type": "object",
+      "required": ["method", "provider"],
+      "properties": {
+        "method": { "const": "wallet" },
+        "provider": { "enum": ["apple", "google", "paypal"] }
+      },
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "required": ["orderId", "createdAt", "customer", "items", "shipping", "payment", "totals"],
+  "properties": {
+    "orderId": { "type": "string", "pattern": "^ORD-[0-9]{8}$" },
+    "createdAt": { "type": "string", "minLength": 20, "maxLength": 30 },
+    "status": { "enum": ["pending", "paid", "shipped", "delivered", "cancelled"] },
+    "customer": {
+      "type": "object",
+      "required": ["id", "email"],
+      "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "email": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+\\.[a-z]{2,}$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "loyaltyTier": { "enum": ["none", "silver", "gold", "platinum"] }
+      },
+      "additionalProperties": false
+    },
+    "items": { "type": "array", "minItems": 1, "maxItems": 100, "items": { "$ref": "#/$defs/lineItem" } },
+    "shipping": {
+      "type": "object",
+      "required": ["address", "speed"],
+      "properties": {
+        "address": { "$ref": "#/$defs/address" },
+        "speed": { "enum": ["standard", "express", "overnight"] },
+        "instructions": { "type": "string", "maxLength": 500 }
+      },
+      "additionalProperties": false
+    },
+    "billingAddress": { "$ref": "#/$defs/address" },
+    "payment": { "oneOf": [{ "$ref": "#/$defs/card" }, { "$ref": "#/$defs/wallet" }] },
+    "totals": {
+      "type": "object",
+      "required": ["subtotal", "tax", "shipping", "total", "currency"],
+      "properties": {
+        "subtotal": { "$ref": "#/$defs/money" },
+        "tax": { "$ref": "#/$defs/money" },
+        "shipping": { "$ref": "#/$defs/money" },
+        "total": { "$ref": "#/$defs/money" },
+        "currency": { "enum": ["USD", "CAD", "GBP", "EUR", "INR", "JPY"] }
+      },
+      "additionalProperties": false
+    },
+    "notes": { "type": "array", "items": { "type": "string", "maxLength": 200 }, "maxItems": 10 },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "source": { "enum": ["web", "ios", "android", "api"] },
+        "campaign": { "type": "string" },
+        "experiment": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "additionalProperties": false
+}

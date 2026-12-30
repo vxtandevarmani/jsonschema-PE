@@ -1,0 +1,7 @@
+{
+  "id": 42, "name": "Ana Lopez", "email": "ana@example.com", "age": 31, "active": true,
+  "roles": ["admin", "viewer"],
+  "scores": [88.5, 92.0, 71.25, 99.0, 64.5, 80.0, 77.75, 90.0],
+  "address": { "street": "1 Infinite Loop", "city": "Cupertino", "zip": "95014", "country": "US" },
+  "tags": ["beta", "early-adopter", "us-west", "paid", "team-lead"]
+}

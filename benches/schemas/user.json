@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "required": ["id", "name", "email", "roles", "address"],
+  "properties": {
+    "id": { "type": "integer", "minimum": 1 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "email": { "type": "string", "pattern": "^[^@]+@[^@]+$" },
+    "age": { "type": "integer", "minimum": 0, "maximum": 150 },
+    "active": { "type": "boolean" },
+    "roles": { "type": "array", "items": { "enum": ["admin", "editor", "viewer"] }, "maxItems": 5 },
+    "scores": { "type": "array", "items": { "type": "number", "minimum": 0, "maximum": 100 } },
+    "address": {
+      "type": "object",
+      "required": ["city", "country"],
+      "properties": {
+        "street": { "type": "string" },
+        "city": { "type": "string", "minLength": 1 },
+        "zip": { "type": "string", "minLength": 5, "maxLength": 10 },
+        "country": { "type": "string", "minLength": 2, "maxLength": 2 }
+      },
+      "additionalProperties": false
+    },
+    "tags": { "type": "array", "items": { "type": "string", "maxLength": 32 } }
+  },
+  "additionalProperties": false
+}

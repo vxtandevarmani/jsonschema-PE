@@ -1,0 +1,159 @@
+{
+  "orderId": "ORD-20261016",
+  "createdAt": "2026-10-16T09:30:00Z",
+  "status": "paid",
+  "customer": {
+    "id": 9001,
+    "email": "ana.lopez@example.com",
+    "name": "Ana Lopez",
+    "loyaltyTier": "gold"
+  },
+  "items": [
+    {
+      "sku": "AAA-1000",
+      "name": "Wool Sweater",
+      "quantity": 1,
+      "unitPrice": 9.99,
+      "discount": 1.5,
+      "attributes": {
+        "color": "blue",
+        "size": "S",
+        "giftWrap": true
+      }
+    },
+    {
+      "sku": "BBB-1001",
+      "name": "Running Shoes",
+      "quantity": 2,
+      "unitPrice": 13.24
+    },
+    {
+      "sku": "CCC-1002",
+      "name": "Coffee Mug",
+      "quantity": 3,
+      "unitPrice": 16.49,
+      "attributes": {
+        "color": "blue",
+        "size": "L",
+        "giftWrap": false
+      }
+    },
+    {
+      "sku": "DDD-1003",
+      "name": "Desk Lamp",
+      "quantity": 4,
+      "unitPrice": 19.74,
+      "discount": 1.5
+    },
+    {
+      "sku": "EEE-1004",
+      "name": "Notebook",
+      "quantity": 1,
+      "unitPrice": 22.99,
+      "attributes": {
+        "color": "blue",
+        "size": "M",
+        "giftWrap": true
+      }
+    },
+    {
+      "sku": "FFF-1005",
+      "name": "Backpack",
+      "quantity": 2,
+      "unitPrice": 26.24
+    },
+    {
+      "sku": "GGG-1006",
+      "name": "Water Bottle",
+      "quantity": 3,
+      "unitPrice": 29.49,
+      "discount": 1.5,
+      "attributes": {
+        "color": "blue",
+        "size": "S",
+        "giftWrap": false
+      }
+    },
+    {
+      "sku": "HHH-1007",
+      "name": "Headphones",
+      "quantity": 4,
+      "unitPrice": 32.74
+    },
+    {
+      "sku": "AAA-1008",
+      "name": "Wool Sweater",
+      "quantity": 1,
+      "unitPrice": 35.99,
+      "attributes": {
+        "color": "blue",
+        "size": "L",
+        "giftWrap": true
+      }
+    },
+    {
+      "sku": "BBB-1009",
+      "name": "Running Shoes",
+      "quantity": 2,
+      "unitPrice": 39.24,
+      "discount": 1.5
+    },
+    {
+      "sku": "CCC-1010",
+      "name": "Coffee Mug",
+      "quantity": 3,
+      "unitPrice": 42.49,
+      "attributes": {
+        "color": "blue",
+        "size": "M",
+        "giftWrap": false
+      }
+    },
+    {
+      "sku": "DDD-1011",
+      "name": "Desk Lamp",
+      "quantity": 4,
+      "unitPrice": 45.74
+    }
+  ],
+  "shipping": {
+    "address": {
+      "line1": "1 Infinite Loop",
+      "city": "Cupertino",
+      "region": "CA",
+      "postalCode": "95014",
+      "country": "US"
+    },
+    "speed": "express",
+    "instructions": "Leave at the front desk, ring twice."
+  },
+  "billingAddress": {
+    "line1": "500 Market St",
+    "line2": "Suite 12",
+    "city": "San Francisco",
+    "postalCode": "94105",
+    "country": "US"
+  },
+  "payment": {
+    "method": "card",
+    "last4": "4242",
+    "expMonth": 8,
+    "expYear": 2029
+  },
+  "totals": {
+    "subtotal": 312.45,
+    "tax": 27.34,
+    "shipping": 12.0,
+    "total": 351.79,
+    "currency": "USD"
+  },
+  "notes": [
+    "Customer requested eco packaging",
+    "Fragile: lamp"
+  ],
+  "metadata": {
+    "source": "web",
+    "campaign": "fall-sale",
+    "experiment": 7
+  }
+}
